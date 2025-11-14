@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>لعبة تخمين الرقم</title>
+    <style>
+        body {font-family: Arial, sans-serif; text-align: center; margin-top: 50px;}
+        input {padding: 5px; font-size: 1em;}
+        button {padding: 6px 10px; font-size: 1em; cursor: pointer;}
+    </style>
+</head>
+<body>
+    <h1>تخمين الرقم (1‑10)</h1>
+    <input id="guess" type="number" min="1" max="10">
+    <button id="check">تحقق</button>
+    <p id="result"></p>
+
+    <script>
+        const secret = Math.floor(Math.random() * 10) + 1;
+        document.getElementById('check').onclick = () => {
+            const user = +document.getElementById('guess').value;
+            const msg = document.getElementById('result');
+            if (user === secret) {
+                msg.textContent = '🎉 مبروك! لقد حزرت الرقم!';
+            } else if (user < secret) {
+                msg.textContent = '🔼 الرقم أكبر';
+            } else {
+                msg.textContent = '🔽 الرقم أصغر';
+            }
+        };
+    </script>
+</body>
+</html>
